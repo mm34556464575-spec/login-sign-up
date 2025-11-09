@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neumorphism Login/Signup</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(-45deg, #020739, #060a7a, #2e21e8, #dbe6f2);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .container {
+            width: 360px;
+            padding: 40px;
+        }
+
+        .login-card {
+            background: #ecf0f3;
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 
+                8px 8px 15px rgba(174,174,192,0.4),
+                -8px -8px 15px #ffffff;
+        }
+
+        .toggle-buttons {
+            display: flex;
+            margin-bottom: 30px;
+            border-radius: 20px;
+            background-color: #ecf0f3;
+            box-shadow: 
+                inset 3px 3px 6px #c1c5c9, 
+                inset -3px -3px 6px #ffffff;
+        }
+
+        .toggle-buttons button {
+            flex-grow: 1;
+            padding: 12px;
+            border: none;
+            outline: none;
+            background: transparent;
+            color: #888;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-buttons button.active {
+            background-color: #ecf0f3;
+            color: #3f4a56;
+            box-shadow: 
+                5px 5px 10px rgba(174, 174, 192, 0.4),
+                -5px -5px 10px #ffffff;
+        }
+        .form {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .form.active {
+            display: block;
+            opacity: 1;
+        }
+
+        .login-card h1 {
+            color: #3f4a56;
+            margin-bottom: 25px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .form input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            border: none;
+            outline: none;
+            background: #ecf0f3;
+            box-shadow: 
+                inset 3px 3px 6px #c1c5c9,
+                inset -3px -3px 6px #ffffff;
+            font-size: 14px;
+        }
+
+        .form button.sign-in-btn {
+            width: 100%;
+            padding: 12px;
+            border-radius: 20px;
+            border: none;
+            background: #ecf0f3;
+            color: #3f4a56;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            box-shadow: 
+                5px 5px 10px rgba(174, 174, 192, 0.4),
+                -5px -5px 10px #ffffff;
+            transition: all 0.3s ease;
+        }
+
+        .form button.sign-in-btn:hover {
+            box-shadow: 
+                inset 3px 3px 6px rgba(174,174,192,0.4),
+                inset -3px -3px 6px #ffffff;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="login-card">
+            <div class="toggle-buttons">
+                <button id="login-tab" class="active">Login</button>
+                <button id="signup-tab">Sign Up</button>
+            </div>
+
+            <form id="login-form" class="form active">
+                <h1>Login</h1>
+                <input type="text" placeholder="Username or Email">
+                <input type="password" placeholder="Password">
+                <button type="submit" class="sign-in-btn">Login</button>
+            </form>
+
+            <form id="signup-form" class="form">
+                <h1>Sign Up</h1>
+                <input type="text" placeholder="Username">
+                <input type="email" placeholder="Email">
+                <input type="password" placeholder="Password">
+                <button type="submit" class="sign-in-btn">Create Account</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('login-tab').addEventListener('click', function() {
+            document.getElementById('login-form').classList.add('active');
+            document.getElementById('signup-form').classList.remove('active');
+            this.classList.add('active');
+            document.getElementById('signup-tab').classList.remove('active');
+        });
+
+        document.getElementById('signup-tab').addEventListener('click', function() {
+            document.getElementById('signup-form').classList.add('active');
+            document.getElementById('login-form').classList.remove('active');
+            this.classList.add('active');
+            document.getElementById('login-tab').classList.remove('active');
+        });
+    </script>
+</body>
+</html>
